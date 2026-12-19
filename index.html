@@ -3,87 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mera Channel – YouTuber Website</title>
-<meta name="claude:search" content="A dark premium landing website for a YouTube creator. It has a hero with subscribe button, latest videos grid, about section, stats, and social links. Looks like a modern creator portfolio or channel homepage.">
+<title>Mera Channel</title>
+<meta name="description" content="Official website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b10;--card:#16161f;--text:#f4f4f8;--muted:#9a9ab0;--accent:#ff2e4d;--accent2:#7c4dff;--line:#262633;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f7fb;--card:#fff;--text:#14141c;--muted:#5d5d73;--line:#e3e3ee}}
-:root[data-theme="light"]{--bg:#f7f7fb;--card:#fff;--text:#14141c;--muted:#5d5d73;--line:#e3e3ee}
-:root[data-theme="dark"]{--bg:#0b0b10;--card:#16161f;--text:#f4f4f8;--muted:#9a9ab0;--line:#262633}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-.wrap{max-width:1050px;margin:auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
-nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:64px 0 48px}
-.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:13px}
-h1{font-size:clamp(34px,8vw,64px);line-height:1.1;margin:18px 0}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:560px;margin:0 auto 28px;font-size:17px}
-.btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none;margin:6px}
-.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
-.ghost{border:1px solid var(--line);color:var(--text)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
-.stat b{font-size:24px;display:block}.stat span{color:var(--muted);font-size:13px}
-section{padding:44px 0}
-h2{font-size:28px;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.vid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s}
-.vid:hover{transform:translateY(-4px)}
-.thumb{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}
-.t1{background:linear-gradient(135deg,#ff2e4d,#7c4dff)}.t2{background:linear-gradient(135deg,#00c6ff,#7c4dff)}.t3{background:linear-gradient(135deg,#ff9a3c,#ff2e4d)}
-.vid div.i{padding:14px 16px}.vid h3{margin:0 0 4px;font-size:16px}.vid small{color:var(--muted)}
-.about{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-.about p{color:var(--muted);margin:0}
-.social{display:flex;flex-wrap:wrap;gap:10px}
-.social a{padding:10px 18px;border:1px solid var(--line);border-radius:99px;color:var(--text);text-decoration:none;font-size:14px;background:var(--card)}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line)}
+:root{--a:#ff2e4d;--b:#7c4dff;--bg:#10203d;--bg2:#183262;--ink:#081124;--m:#b9c7e6;--y:#ffd23f;--t:#fff;--h2:#8de3ee;--sb:#ffd23f;--dot:rgba(255,255,255,.07)}
+:root[data-theme=light]{--bg:#e9f1ff;--bg2:#fff;--m:#44557c;--t:#081124;--h2:#1c56d6;--sb:#e0640b;--dot:rgba(8,17,36,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--t);font-family:Nunito,system-ui,-apple-system,sans-serif;font-weight:600;line-height:1.55;overflow-x:hidden;padding-bottom:96px;background:var(--bg) radial-gradient(var(--dot) 2px,transparent 2px) 0 0/28px 28px;transition:background-color .3s}
+h1,h2,h3,.f{font-family:"Lilita One",Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.5px}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+#pg{position:fixed;top:0;left:0;height:4px;width:0;background:var(--y);z-index:60}
+header{position:sticky;top:0;z-index:30;background:var(--ink);border-bottom:3px solid #000;color:#fff}
+header .w{display:flex;align-items:center;gap:8px;height:72px}
+.lg{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#fff;font-size:20px}
+.lg b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.lg i{width:44px;height:44px;border-radius:12px;border:3px solid #000;background:linear-gradient(135deg,var(--a),var(--b));overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Lilita One";font-size:22px}
+.lg img{width:100%;height:100%;object-fit:cover}
+.pill{background:#183262;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.pill:before{content:"";width:12px;height:12px;border-radius:50%;background:#5ee29a}
+.mb{width:50px;height:50px;border-radius:14px;background:#8de3ee;border:3px solid #000;box-shadow:0 4px 0 #000;font-size:22px;color:var(--ink);cursor:pointer;font-family:inherit;flex:none}
+#menu{position:fixed;inset:0;padding-top:72px;background:var(--bg);z-index:25;display:none;flex-direction:column;overflow:auto}
+#menu.o{display:flex}
+#menu a{font-family:"Lilita One",Impact;font-size:36px;text-transform:uppercase;color:var(--t);text-decoration:none;padding:15px 24px;border-bottom:3px solid var(--ink)}
+.hero{position:relative;text-align:center;padding:56px 0 70px;overflow:hidden;color:#fff;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.1) 0 10deg,transparent 10deg 20deg),linear-gradient(160deg,var(--b),var(--a));border-bottom:4px solid #000}
+.ban{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35}
+.hero .w{position:relative}
+.dc{position:absolute;font-size:38px;animation:fl 3.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.av{width:128px;height:128px;margin:0 auto 18px;border-radius:50%;border:5px solid #000;box-shadow:0 0 0 5px #fff,0 8px 0 5px #000;overflow:hidden;background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:56px}
+.av img{width:100%;height:100%;object-fit:cover}
+.bd{display:inline-block;background:var(--ink);padding:6px 16px;border-radius:99px;font-size:14px;font-weight:800;border:3px solid #000}
+h1{font-size:clamp(46px,13vw,96px);line-height:.95;margin:16px 0;color:#fff;text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 9px 0 #000}
+h1 small{display:block;font-size:.36em;color:var(--y);margin-bottom:6px}
+.tg{font-weight:800;font-size:18px;text-transform:uppercase;max-width:620px;margin:0 auto 26px;text-shadow:0 2px 0 #000}
+.btn{display:inline-block;font-family:"Lilita One";font-size:19px;text-transform:uppercase;padding:13px 26px;border-radius:16px;border:3px solid #000;box-shadow:0 5px 0 #000;text-decoration:none;margin:6px;color:var(--ink);background:var(--y);transition:.12s;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}.btn.w2{background:#fff}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:14px;margin-top:38px}
+.s{background:var(--bg2);border:3px solid #000;border-radius:18px;box-shadow:0 6px 0 #000;padding:14px;color:var(--t)}
+.s b{display:block;font-family:"Lilita One";font-weight:400;font-size:32px;color:var(--sb)}.s span{font-size:13px;color:var(--m);font-weight:800}
+.cdt{margin:34px 0 8px;font-size:22px;text-shadow:0 3px 0 #000}
+.cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cd div{background:var(--ink);border:3px solid #000;border-radius:14px;padding:8px 14px;min-width:72px;box-shadow:0 5px 0 #000}
+.cd b{font-family:"Lilita One";font-weight:400;font-size:30px;display:block;color:var(--y)}.cd small{font-size:12px;font-weight:800}
+section{padding:46px 0}
+h2{font-size:clamp(34px,8vw,52px);margin:0 0 24px;color:var(--h2);text-shadow:0 4px 0 #000}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.c{position:relative;display:block;color:var(--t);text-decoration:none;background:var(--bg2);border:3px solid #000;border-radius:22px;box-shadow:0 8px 0 #000;overflow:hidden;transition:.15s}
+.c:hover{transform:translateY(-5px);box-shadow:0 13px 0 #000}
+.th{aspect-ratio:16/9;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:54px;color:#fff;border-bottom:3px solid #000;position:relative;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--a);color:#fff;border:3px solid #000;border-radius:10px;padding:1px 10px;font-family:"Lilita One";font-size:14px;text-transform:uppercase}
+.i{padding:14px 18px 18px}.i h3{margin:0 0 4px;font-size:23px}.i small{color:var(--m);font-size:14px;font-weight:800}
+.ph{background:#05080f;border:3px solid #000;border-radius:34px;padding:14px;box-shadow:0 10px 0 #000,0 0 0 7px rgba(255,255,255,.06);max-width:720px;margin:0 auto}
+.scr{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}
+.scr img,.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:88%;background:var(--ink);border:4px solid #fff;border-radius:20px;padding:12px 20px;font-family:"Lilita One";font-size:clamp(16px,4.4vw,26px);text-transform:uppercase;color:#fff;text-decoration:none;text-align:center;box-shadow:0 6px 0 #000}
+.cap{text-align:center;color:var(--m);font-weight:800;margin:20px 0 28px}
+.sr{width:100%;padding:14px 18px;border-radius:16px;border:3px solid #000;background:var(--bg2);color:var(--t);font:inherit;font-weight:800;font-size:16px;margin-bottom:16px;box-shadow:0 4px 0 #000}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gl img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #000;border-radius:16px;box-shadow:0 5px 0 #000;cursor:zoom-in;display:block}
+.band{background:var(--b);color:#fff;border-top:4px solid #000;border-bottom:4px solid #000;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:28px 28px}
+.band h2{color:#fff}.ab{font-size:18px;font-weight:800;white-space:pre-line;max-width:720px}
+details{background:var(--bg2);border:3px solid #000;border-radius:18px;box-shadow:0 5px 0 #000;margin-bottom:14px;padding:14px 18px}
+summary{font-family:"Lilita One";font-size:20px;text-transform:uppercase;cursor:pointer}details p{margin:10px 0 0;color:var(--m);font-weight:800}
+.sup{background:var(--bg2);border:3px solid #000;border-radius:22px;box-shadow:0 8px 0 #000;padding:26px;text-align:center}
+.sup p{color:var(--m);font-weight:800;margin:0 0 12px}
+.so{display:flex;flex-wrap:wrap;gap:12px}
+.so a{font-family:"Lilita One";text-transform:uppercase;font-size:17px;padding:11px 22px;border-radius:14px;background:#fff;color:var(--ink);border:3px solid #000;box-shadow:0 4px 0 #000;text-decoration:none}
+footer{text-align:center;color:#b9c7e6;font-size:13px;padding:30px 20px;border-top:3px solid #000;background:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,17,36,.96);border-top:3px solid #000;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px}
+.bar .btn{margin:0;padding:11px 20px;font-size:17px}
+#tp{position:fixed;right:14px;bottom:100px;width:48px;height:48px;border-radius:50%;border:3px solid #000;background:var(--y);box-shadow:0 4px 0 #000;font-size:22px;z-index:19;display:none;align-items:center;justify-content:center;cursor:pointer}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center;font-weight:800}
+#lb.o{display:flex}#lb img{max-width:100%;max-height:78vh;border-radius:14px;border:3px solid #000}
+#ts{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;border:3px solid #000;border-radius:14px;padding:10px 18px;z-index:70;display:none;font-weight:800}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><div class="logo">Mera<span>Channel</span></div><div><a href="#videos">Videos</a><a href="#about">About</a><a href="#connect">Connect</a></div></nav>
-
-<header class="hero">
-<span class="badge">🔥 Naya video har hafte</span>
-<h1>Welcome to <em>Mera Channel</em></h1>
-<p>Yahan milenge best videos, tips aur tutorials. Subscribe karo aur kabhi koi video miss mat karo.</p>
-<a class="btn primary" href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">▶ Subscribe Karo</a>
-<a class="btn ghost" href="#videos">Videos Dekho</a>
-<div class="stats">
-<div class="stat"><b>100K+</b><span>Subscribers</span></div>
-<div class="stat"><b>5M+</b><span>Views</span></div>
-<div class="stat"><b>200+</b><span>Videos</span></div>
-</div>
-</header>
-
-<section id="videos">
-<h2>Latest Videos</h2>
-<div class="grid">
-<div class="vid"><div class="thumb t1">▶</div><div class="i"><h3>Video Title 1</h3><small>1.2L views · 2 din pehle</small></div></div>
-<div class="vid"><div class="thumb t2">▶</div><div class="i"><h3>Video Title 2</h3><small>85K views · 1 hafta pehle</small></div></div>
-<div class="vid"><div class="thumb t3">▶</div><div class="i"><h3>Video Title 3</h3><small>60K views · 2 hafte pehle</small></div></div>
-</div>
-</section>
-
-<section id="about">
-<h2>Mere Baare Me</h2>
-<div class="about"><p>Namaste! Main yahan apna naam aur apni kahani likhunga. Mera channel is topic par hai, aur mera maksad hai aapko roz kuch naya sikhana ya entertain karna.</p></div>
-</section>
-
-<section id="connect">
-<h2>Connect Karo</h2>
-<div class="social">
-<a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a>
-<a href="https://instagram.com/yourname" target="_blank" rel="noopener">Instagram</a>
-<a href="https://t.me/yourname" target="_blank" rel="noopener">Telegram</a>
-<a href="mailto:you@example.com">Business Email</a>
-</div>
-</section>
-</div>
-<footer>© 2026 Mera Channel. Sabhi adhikar surakshit.</footer>
+<div id="pg"></div>
+<header><div class="w" id="hd"></div></header>
+<div id="menu"></div>
+<main id="app"></main>
+<footer id="foot"></footer>
+<div class="bar" id="bar"></div>
+<button id="tp" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Upar">↑</button>
+<div id="lb" onclick="this.classList.remove('o')"></div>
+<div id="ts"></div>
+<script>
+var D={name:"Mera Channel",welcome:"Welcome to",badge:"🔥 Naya video har hafte",tagline:"Yahan milenge best videos, tips aur tutorials. Subscribe karo aur kabhi koi video miss mat karo.",subText:"▶ Subscribe",subLink:"https://youtube.com/@yourchannel",c1:"#ff2e4d",c2:"#7c4dff",avatar:"",banner:"",status:"Live",next:{title:"Next Video",date:""},whatsapp:"",email:"",upi:"",upiName:"",stats:[{n:"100K+",l:"Subscribers"},{n:"5M+",l:"Views"},{n:"200+",l:"Videos"}],links:[{title:"Meri Website",desc:"Yahan click karke visit karo",url:"https://example.com",img:"",tag:"NEW"},{title:"Instagram Page",desc:"Roz ke updates",url:"https://instagram.com/yourname",img:"",tag:"HOT"}],videos:[{title:"Video Title 1",meta:"1.2L views · 2 din pehle",link:"",img:"",tag:""},{title:"Video Title 2",meta:"85K views · 1 hafta pehle",link:"",img:"",tag:""},{title:"Video Title 3",meta:"60K views · 2 hafte pehle",link:"",img:"",tag:""}],gallery:[],faq:[{q:"Naya video kab aata hai?",a:"Har hafte naya video aata hai. Notification ke liye bell icon dabao."},{q:"Aapse kaise contact karun?",a:"Neeche Contact section se message bhej do."}],about:"Namaste! Main yahan apna naam aur apni kahani likhunga.",socials:[{label:"YouTube",url:"https://youtube.com/@yourchannel"},{label:"Instagram",url:"https://instagram.com/yourname"}],footer:"© 2026 Mera Channel. Sabhi adhikar surakshit."};
+var CFG=D,W="",EM="",ND=0;
+try{var sv=localStorage.getItem("th");if(sv)document.documentElement.setAttribute("data-theme",sv)}catch(x){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function safe(u){return /^(https?:|mailto:)/i.test(u||"")?u:"#"}
+function im(u){return /^(https?:\/\/|images\/)/i.test(u||"")?u:""}
+function yt(u){var m=String(u||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""}
+function tm(){$("menu").classList.toggle("o")}
+function toast(m){var t=$("ts");t.textContent=m;t.style.display="block";clearTimeout(window.__to);window.__to=setTimeout(function(){t.style.display="none"},2200)}
+function th(){var r=document.documentElement,l=r.getAttribute("data-theme")=="light"?"dark":"light";r.setAttribute("data-theme",l);try{localStorage.setItem("th",l)}catch(x){}}
+function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copy ho gaya ✅")},function(){toast(t)});else toast(t)}
+function sh(){if(navigator.share)navigator.share({title:CFG.name,url:location.href}).catch(function(){});else cp(location.href)}
+function wa(){var m=$("cm").value.trim();if(!m){toast("Pehle message likho");return}window.open("https://wa.me/"+W+"?text="+encodeURIComponent("Hi, main "+$("cn").value.trim()+". "+m),"_blank")}
+function ml(){var m=$("cm").value.trim();if(!m){toast("Pehle message likho");return}location.href="mailto:"+EM+"?subject="+encodeURIComponent("Message from "+$("cn").value.trim())+"&body="+encodeURIComponent(m)}
+function card(href,img,ch,title,sub,tag){return '<a class="c rv" data-s="'+esc((title+" "+sub+" "+(tag||"")).toLowerCase())+'" href="'+esc(safe(href))+'" target="_blank" rel="noopener"><div class="th">'+(tag?'<span class="tag">'+esc(tag)+'</span>':'')+(img?'<img loading="lazy" alt="" src="'+esc(img)+'">':esc(ch))+'</div><div class="i"><h3>'+esc(title)+'</h3><small>'+esc(sub)+'</small></div></a>'}
+function tick(){var el=$("cd");if(!el)return;var s=Math.floor((ND-Date.now())/1000);if(s<=0){el.innerHTML='<div><b>🔴 LIVE</b><small>Aa gaya!</small></div>';return}
+ el.innerHTML=[["Din",Math.floor(s/86400)],["Ghanta",Math.floor(s%86400/3600)],["Min",Math.floor(s%3600/60)],["Sec",s%60]].map(function(a){return '<div><b>'+a[1]+'</b><small>'+a[0]+'</small></div>'}).join("")}
+function cnt(el){var t=el.textContent,m=t.match(/^([\d,.]+)(.*)$/);if(!m)return;var v=parseFloat(m[1].replace(/,/g,""));if(isNaN(v))return;var dc=(m[1].split(".")[1]||"").length,cm=m[1].indexOf(",")>-1,s=performance.now();
+ (function f(n){var p=Math.min(1,(n-s)/1200),x=v*(1-Math.pow(1-p,3));el.textContent=(cm?x.toLocaleString("en-IN",{maximumFractionDigits:dc,minimumFractionDigits:dc}):x.toFixed(dc))+m[2];if(p<1)requestAnimationFrame(f)})(s)}
+function render(d){
+ d=Object.assign({},D,d);CFG=d;var r=document.documentElement.style;
+ if(/^#[0-9a-f]{6}$/i.test(d.c1))r.setProperty("--a",d.c1);
+ if(/^#[0-9a-f]{6}$/i.test(d.c2))r.setProperty("--b",d.c2);
+ document.title=d.name;var ch=esc((d.name||"M").charAt(0).toUpperCase()),N=d.next||{},nd=N.date?new Date(N.date):null,hc=nd&&!isNaN(nd);ND=hc?nd.getTime():0;
+ var G=(d.gallery||[]).filter(function(x){return im(x.img)}),Q=(d.faq||[]).filter(function(x){return x.q}),up=/^[\w.\-]{2,}@\w{2,}$/.test(d.upi||"");
+ W=String(d.whatsapp||"").replace(/\D/g,"");EM=/^[^@\s]+@[^@\s]+$/.test(d.email||"")?d.email:"";
+ var A=im(d.avatar)?'<img alt="" src="'+esc(d.avatar)+'">':ch;
+ $("hd").innerHTML='<a class="lg" href="#top"><i>'+A+'</i><b>'+esc(d.name)+'</b></a>'+(d.status?'<div class="pill">'+esc(d.status)+'</div>':'')+'<button class="mb" onclick="th()" aria-label="Theme">🌓</button><button class="mb" onclick="tm()" aria-label="Menu">☰</button>';
+ var L=d.links.map(function(x){return card(x.url,im(x.img),(x.title||"•").charAt(0).toUpperCase(),x.title,(x.desc||"")+" →",x.tag)}).join("");
+ var vs=d.videos,f=vs[0],F="",V="";
+ if(f){var id=yt(f.link),i=im(f.img)||(id?"https://img.youtube.com/vi/"+id+"/hqdefault.jpg":"");
+  F='<div class="ph rv"><div class="scr"'+(id?' data-yt="'+id+'"':'')+'>'+(i?'<img alt="" src="'+esc(i)+'">':'')+'<a class="pb" '+(id?'href="#"':'href="'+esc(safe(f.link))+'" target="_blank" rel="noopener"')+'>▶ '+esc(f.title)+'</a></div></div><p class="cap rv">'+esc(f.meta)+'</p>'}
+ V=vs.slice(1).map(function(x){var id=yt(x.link);return card(x.link,im(x.img)||(id?"https://img.youtube.com/vi/"+id+"/hqdefault.jpg":""),"▶",x.title,x.meta,x.tag)}).join("");
+ var mn=[];if(L)mn.push(["links","Featured"]);if(f)mn.push(["videos","Videos"]);if(G.length)mn.push(["gallery","Gallery"]);mn.push(["about","About"]);if(Q.length)mn.push(["faq","FAQ"]);if(W||EM)mn.push(["contact","Contact"]);mn.push(["connect","Connect"]);
+ $("menu").innerHTML=mn.map(function(x){return '<a href="#'+x[0]+'" onclick="tm()">'+x[1]+'</a>'}).join("")+'<a href="'+esc(safe(d.subLink))+'" target="_blank" rel="noopener" style="color:var(--sb)">'+esc(d.subText)+'</a>';
+ $("app").innerHTML=
+ '<div class="hero" id="top">'+(im(d.banner)?'<div class="ban" style="background-image:url(\''+esc(d.banner)+'\')"></div>':'')+'<span class="dc" style="left:6%;top:12%">⭐</span><span class="dc" style="right:7%;top:20%;animation-delay:-1s">🔥</span><span class="dc" style="left:10%;bottom:12%;animation-delay:-2s">🎬</span><div class="w"><div class="av">'+A+'</div><span class="bd">'+esc(d.badge)+'</span><h1><small>'+esc(d.welcome)+'</small>'+esc(d.name)+'</h1><p class="tg">'+esc(d.tagline)+'</p><a class="btn" href="'+esc(safe(d.subLink))+'" target="_blank" rel="noopener">'+esc(d.subText)+'</a><a class="btn w2" href="#videos">Videos Dekho</a><div class="st">'+d.stats.map(function(s){return '<div class="s rv"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>'}).join("")+'</div>'+(hc?'<p class="f cdt">⏳ '+esc(N.title||"Next Video")+'</p><div class="cd" id="cd"></div>':'')+'</div></div>'+
+ (L?'<section id="links"><div class="w"><h2 class="rv">Featured</h2><div class="g">'+L+'</div></div></section>':'')+
+ (f?'<section id="videos"><div class="w"><h2 class="rv" style="text-align:center">Watch Now</h2>'+F+(V?'<input class="sr" id="q" placeholder="🔍 Video search karo...">'+'<div class="g" id="vg">'+V+'</div><p class="cap" id="nr" style="display:none">Koi video nahi mila 😕</p>':'')+'</div></section>':'')+
+ (G.length?'<section id="gallery"><div class="w"><h2 class="rv">Gallery</h2><div class="gl">'+G.map(function(x){return '<img class="rv" loading="lazy" data-lb="'+esc(x.cap||"")+'" alt="'+esc(x.cap||"")+'" src="'+esc(x.img)+'">'}).join("")+'</div></div></section>':'')+
+ '<section class="band" id="about"><div class="w"><h2 class="rv">Mere Baare Me</h2><p class="ab rv">'+esc(d.about)+'</p></div></section>'+
+ (Q.length?'<section id="faq"><div class="w"><h2 class="rv">FAQ</h2>'+Q.map(function(x){return '<details class="rv"><summary>'+esc(x.q)+'</summary><p>'+esc(x.a)+'</p></details>'}).join("")+'</div></section>':'')+
+ (up?'<section id="support"><div class="w"><div class="sup rv"><h2 style="margin:0 0 8px">Support Karo ❤️</h2><p>Aapka pyaar hi meri taakat hai. Chhota sa support bhi bahut bada hai.</p><a class="btn" href="upi://pay?pa='+encodeURIComponent(d.upi)+'&amp;pn='+encodeURIComponent(d.upiName||d.name)+'&amp;cu=INR">💸 UPI se Support</a><button class="btn w2" onclick="cp(\''+esc(d.upi)+'\')">📋 UPI ID Copy</button></div></div></section>':'')+
+ ((W||EM)?'<section id="contact"><div class="w"><h2 class="rv">Contact Karo</h2><div class="rv"><input class="sr" id="cn" placeholder="Aapka naam"><textarea class="sr" id="cm" rows="4" placeholder="Aapka message..."></textarea>'+(W?'<button class="btn" onclick="wa()">💬 WhatsApp par bhejo</button>':'')+(EM?'<button class="btn w2" onclick="ml()">✉️ Email bhejo</button>':'')+'</div></div></section>':'')+
+ '<section id="connect"><div class="w"><h2 class="rv">Connect Karo</h2><div class="so rv">'+d.socials.map(function(s){return '<a href="'+esc(safe(s.url))+'" target="_blank" rel="noopener">'+esc(s.label)+'</a>'}).join("")+'</div></div></section>';
+ $("foot").textContent=d.footer;
+ $("bar").innerHTML='<a class="btn" href="'+esc(safe(d.subLink))+'" target="_blank" rel="noopener">'+esc(d.subText)+'</a><button class="btn w2" onclick="sh()">🔗 Share</button>';
+ clearInterval(window.__t);if(hc){tick();window.__t=setInterval(tick,1000)}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");if(e.target.classList.contains("s"))cnt(e.target.firstChild);io.unobserve(e.target)}})},{threshold:.1});
+ document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+}
+document.addEventListener("click",function(e){
+ var s=e.target.closest&&e.target.closest("[data-yt]");
+ if(s){e.preventDefault();var id=s.getAttribute("data-yt");if(/^[\w-]{11}$/.test(id))s.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';s.removeAttribute("data-yt");return}
+ var g=e.target.closest&&e.target.closest("[data-lb]");
+ if(g){var l=$("lb");l.innerHTML='<img alt="" src="'+esc(g.getAttribute("src"))+'"><p>'+esc(g.getAttribute("data-lb"))+'</p>';l.classList.add("o")}});
+document.addEventListener("input",function(e){if(e.target.id!="q")return;var v=e.target.value.toLowerCase(),n=0;
+ document.querySelectorAll("#vg .c").forEach(function(c){var ok=c.getAttribute("data-s").indexOf(v)>-1;c.style.display=ok?"":"none";if(ok)n++});$("nr").style.display=n?"none":"block"});
+window.addEventListener("scroll",function(){var h=document.documentElement;$("pg").style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";$("tp").style.display=h.scrollTop>600?"flex":"none"});
+render({});
+fetch("data.json?t="+Date.now()).then(function(r){return r.ok?r.json():{}}).then(render).catch(function(){});
+</script>
 </body>
 </html>
