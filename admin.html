@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Panel</title>
+<style>
+:root{--bg:#f4f4f9;--card:#fff;--text:#14141c;--muted:#666;--line:#ddd;--acc:#ff2e4d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b10;--card:#16161f;--text:#f4f4f8;--muted:#9a9ab0;--line:#2a2a38}}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;max-width:640px}
+h1{font-size:22px}h2{font-size:16px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:15px}
+input[type=color]{padding:2px;height:42px}
+.r{display:grid;gap:2px;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:8px;position:relative}
+.x{position:absolute;right:6px;top:4px;border:0;background:none;color:#e33;font-size:18px;width:auto}
+button.b{padding:12px 16px;border:0;border-radius:10px;font-weight:700;font-size:15px;background:var(--acc);color:#fff;margin:4px 4px 0 0}
+button.g{background:transparent;border:1px solid var(--line);color:var(--text)}
+.ir{display:flex;gap:8px}.up{position:relative;flex:0 0 48px;height:44px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0}
+.pv{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px}
+#msg{position:sticky;bottom:8px;padding:12px;border-radius:10px;background:#222;color:#fff;display:none}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<h1>⚙️ Site Admin Panel</h1>
+<div class="card"><h2>🔑 Connection (photo upload aur publish ke liye)</h2>
+<label>GitHub username</label><input id="own" value="AMANKARANFFYT">
+<label>Repository naam</label><input id="rep" value="my_profile_amanyt">
+<label>GitHub Token</label><input id="tok" type="password" placeholder="github_pat_..."></div>
+<div id="f"></div>
+<div class="card"><h2>🚀 Save karo</h2>
+<button class="b" onclick="pub()">Publish to Website</button>
+<button class="b g" onclick="dl()">Download data.json</button>
+<p><small>Publish ke 1–2 minute baad site par badlav dikhega.</small></p></div>
+<div id="msg"></div>
+<script>
+var S,PV={},$=function(i){return document.getElementById(i)};
+var D={name:"Mera Channel",welcome:"Welcome to",badge:"🔥 Naya video har hafte",tagline:"Yahan milenge best videos, tips aur tutorials. Subscribe karo aur kabhi koi video miss mat karo.",subText:"▶ Subscribe Karo",subLink:"https://youtube.com/@yourchannel",c1:"#ff2e4d",c2:"#7c4dff",avatar:"",banner:"",status:"Live",next:{title:"Next Video",date:""},whatsapp:"",email:"",upi:"",upiName:"",gallery:[],faq:[{q:"Naya video kab aata hai?",a:"Har hafte naya video aata hai."}],stats:[{n:"100K+",l:"Subscribers"},{n:"5M+",l:"Views"},{n:"200+",l:"Videos"}],links:[{title:"Meri Website",desc:"Yahan click karke visit karo",url:"https://example.com",img:""},{title:"Instagram Page",desc:"Roz ke updates",url:"https://instagram.com/yourname",img:""}],videos:[{title:"Video Title 1",meta:"1.2L views · 2 din pehle",link:"",img:""},{title:"Video Title 2",meta:"85K views · 1 hafta pehle",link:"",img:""},{title:"Video Title 3",meta:"60K views · 2 hafte pehle",link:"",img:""}],about:"Namaste! Main yahan apna naam aur apni kahani likhunga.",socials:[{label:"YouTube",url:"https://youtube.com/@yourchannel"},{label:"Instagram",url:"https://instagram.com/yourname"}],footer:"© 2026 Mera Channel. Sabhi adhikar surakshit."};
+function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function t(l,k,v,tp){return '<label>'+l+'</label><input type="'+(tp||"text")+'" data-k="'+k+'" value="'+e(v)+'">'}
+function ph(l,k,v){var s=PV[v]||v;return '<label>'+l+'</label><div class="ir"><input data-k="'+k+'" value="'+e(v)+'" placeholder="Photo link paste karo ya 📷 se upload karo"><div class="up">📷<input type="file" accept="image/*" data-up="'+k+'"></div></div>'+(s?'<img class="pv" alt="" src="'+e(s)+'">':'')}
+function msg(m){var b=$("msg");b.textContent=m;b.style.display="block"}
+function set(k,v){var p=k.split("."),o=S;for(var i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v}
+function row(a,i,inner){return '<div class="r"><button class="x" onclick="del(\''+a+'\','+i+')">✕</button>'+inner+'</div>'}
+function draw(){
+ var h='<div class="card"><h2>Basic</h2>'+t("Channel / Site ka naam","name",S.name)+t("Welcome line","welcome",S.welcome)+t("Chhota badge text","badge",S.badge)+t("Upar ka Status pill (jaise Live, khali = hide)","status",S.status)+
+ '<label>Intro text</label><textarea rows="3" data-k="tagline">'+e(S.tagline)+'</textarea>'+t("Subscribe button text","subText",S.subText)+t("Subscribe button link (YouTube channel link)","subLink",S.subLink)+
+ t("Rang 1","c1",S.c1,"color")+t("Rang 2","c2",S.c2,"color")+'</div>';
+ h+='<div class="card"><h2>Photos</h2>'+ph("Profile photo","avatar",S.avatar)+ph("Banner photo (peeche ki badi photo)","banner",S.banner)+'</div>';
+ h+='<div class="card"><h2>Featured Links (photo ke saath)</h2><small>Apne channel ya kisi bhi website ka link aur uski photo lagao.</small>'+S.links.map(function(s,i){return row("links",i,t("Title","links."+i+".title",s.title)+t("Chhota description","links."+i+".desc",s.desc)+t("Link","links."+i+".url",s.url)+t("Tag (jaise NEW, HOT)","links."+i+".tag",s.tag)+ph("Photo","links."+i+".img",s.img))}).join("")+'<button class="b g" onclick="add(\'links\')">+ Link Card</button></div>';
+ h+='<div class="card"><h2>Videos</h2><small>YouTube link paste karo, thumbnail apne aap aayega. Chaho to apni photo bhi laga sakte ho.</small>'+S.videos.map(function(s,i){return row("videos",i,t("Title","videos."+i+".title",s.title)+t("Views / time","videos."+i+".meta",s.meta)+t("YouTube video link","videos."+i+".link",s.link)+t("Tag (jaise NEW, HOT)","videos."+i+".tag",s.tag)+ph("Photo (optional)","videos."+i+".img",s.img))}).join("")+'<button class="b g" onclick="add(\'videos\')">+ Video</button></div>';
+ h+='<div class="card"><h2>Stats</h2>'+S.stats.map(function(s,i){return row("stats",i,t("Number","stats."+i+".n",s.n)+t("Label","stats."+i+".l",s.l))}).join("")+'<button class="b g" onclick="add(\'stats\')">+ Stat</button></div>';
+ h+='<div class="card"><h2>About</h2><textarea rows="5" data-k="about">'+e(S.about)+'</textarea></div>';
+ h+='<div class="card"><h2>Social Links</h2>'+S.socials.map(function(s,i){return row("socials",i,t("Naam","socials."+i+".label",s.label)+t("Link (https://... ya mailto:...)","socials."+i+".url",s.url))}).join("")+'<button class="b g" onclick="add(\'socials\')">+ Link</button></div>';
+ h+='<div class="card"><h2>⏳ Next Video Countdown</h2><small>Date khali chhodo to countdown hide ho jayega.</small>'+t("Title (jaise Next Video)","next.title",S.next.title)+t("Date aur time","next.date",S.next.date,"datetime-local")+'</div>';
+ h+='<div class="card"><h2>🖼 Gallery</h2>'+S.gallery.map(function(s,i){return row("gallery",i,t("Caption","gallery."+i+".cap",s.cap)+ph("Photo","gallery."+i+".img",s.img))}).join("")+'<button class="b g" onclick="add(\'gallery\')">+ Photo</button></div>';
+ h+='<div class="card"><h2>❓ FAQ</h2>'+S.faq.map(function(s,i){return row("faq",i,t("Sawal","faq."+i+".q",s.q)+t("Jawab","faq."+i+".a",s.a))}).join("")+'<button class="b g" onclick="add(\'faq\')">+ Sawal</button></div>';
+ h+='<div class="card"><h2>💬 Contact &amp; Support</h2><small>Jo bharoge wahi section site par dikhega.</small>'+t("WhatsApp number (country code ke saath, jaise 919876543210)","whatsapp",S.whatsapp)+t("Email","email",S.email)+t("UPI ID (support ke liye, jaise name@upi)","upi",S.upi)+t("UPI par dikhne wala naam","upiName",S.upiName)+'</div>';
+ h+='<div class="card"><h2>Footer</h2>'+t("Footer text","footer",S.footer)+'</div>';
+ $("f").innerHTML=h}
+document.addEventListener("input",function(ev){var k=ev.target.dataset&&ev.target.dataset.k;if(k)set(k,ev.target.value)});
+document.addEventListener("change",function(ev){var k=ev.target.dataset&&ev.target.dataset.up;if(k&&ev.target.files[0])up(k,ev.target.files[0])});
+var NEW={stats:{n:"",l:""},videos:{title:"",meta:"",link:"",img:"",tag:""},links:{title:"",desc:"",url:"",img:"",tag:""},gallery:{img:"",cap:""},faq:{q:"",a:""},socials:{label:"",url:""}};function add(a){S[a].push(Object.assign({},NEW[a]));draw()}
+function del(a,i){S[a].splice(i,1);draw()}
+function json(){return JSON.stringify(S,null,2)}
+function dl(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"}));a.download="data.json";a.click();msg("data.json download ho gayi. Use GitHub repo me upload karo.")}
+function cfg(){var o=$("own").value.trim(),r=$("rep").value.trim(),k=$("tok").value.trim();if(!k){msg("Pehle upar GitHub Token daalo.");return null}
+ try{localStorage.setItem("gh",JSON.stringify({o:o,r:r,k:k}))}catch(x){}
+ return{u:"https://api.github.com/repos/"+o+"/"+r+"/contents/",h:{Authorization:"Bearer "+k,Accept:"application/vnd.github+json"}}}
+function shrink(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
+async function up(k,f){var c=cfg();if(!c)return;msg("Photo upload ho rahi hai...");
+ try{var d=await shrink(f),n="images/"+Date.now()+".jpg";
+  var r=await fetch(c.u+n,{method:"PUT",headers:c.h,body:JSON.stringify({message:"Add image",content:d.split(",")[1]})});
+  if(r.ok){PV[n]=d;set(k,n);draw();msg("✅ Photo upload ho gayi. Ab Publish dabao.")}else msg("❌ Upload fail ("+r.status+"). Token ya repo naam check karo.")
+ }catch(x){msg("❌ Ye photo nahi khul payi.")}}
+async function pub(){var c=cfg();if(!c)return;msg("Publish ho raha hai...");
+ try{var u=c.u+"data.json",sha,g=await fetch(u,{headers:c.h});if(g.ok)sha=(await g.json()).sha;
+  var b={message:"Update site content",content:btoa(unescape(encodeURIComponent(json())))};if(sha)b.sha=sha;
+  var p=await fetch(u,{method:"PUT",headers:c.h,body:JSON.stringify(b)});
+  msg(p.ok?"✅ Ho gaya! 1–2 minute me site par badlav dikhega.":"❌ Error "+p.status+": token ya repo naam check karo.")
+ }catch(x){msg("❌ Internet ya token me dikkat.")}}
+try{var s=JSON.parse(localStorage.getItem("gh")||"{}");if(s.k){$("tok").value=s.k;$("own").value=s.o||$("own").value;$("rep").value=s.r||$("rep").value}}catch(x){}
+S=JSON.parse(JSON.stringify(D));draw();
+fetch("data.json?t="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){S=Object.assign(S,d);draw()}}).catch(function(){});
+</script>
+</body>
+</html>
